@@ -1,0 +1,38 @@
+[
+  {
+    "symbol": "BTCUSDT",
+    "timeframe": "15m",
+    "source": "binance_usdm",
+    "path": "raw/binance_usdm/BTCUSDT/15m.csv",
+    "rows": 105120,
+    "start_ts": "2023-03-08 07:00:00+00:00",
+    "end_ts": "2026-03-07 06:45:00+00:00"
+  },
+  {
+    "symbol": "BTCUSDT",
+    "timeframe": "1h",
+    "source": "binance_usdm",
+    "path": "raw/binance_usdm/BTCUSDT/1h.csv",
+    "rows": 26280,
+    "start_ts": "2023-03-08 07:00:00+00:00",
+    "end_ts": "2026-03-07 06:00:00+00:00"
+  },
+  {
+    "symbol": "BTCUSDT",
+    "timeframe": "4h",
+    "source": "binance_usdm",
+    "path": "raw/binance_usdm/BTCUSDT/4h.csv",
+    "rows": 6571,
+    "start_ts": "2023-03-08 04:00:00+00:00",
+    "end_ts": "2026-03-07 04:00:00+00:00"
+  },
+  {
+    "symbol": "BTCUSDT",
+    "timeframe": "1d",
+    "source": "binance_usdm",
+    "path": "raw/binance_usdm/BTCUSDT/1d.csv",
+    "rows": 1096,
+    "start_ts": "2023-03-08 00:00:00+00:00",
+    "end_ts": "2026-03-07 00:00:00+00:00"
+  }
+]

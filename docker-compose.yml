@@ -1,0 +1,84 @@
+services:
+  qporter-testnet:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: qporter-testnet
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      QPORTER_SERVICE_MODE: ${QPORTER_SERVICE_MODE:-testnet_runner}
+      QPORTER_TESTNET_REMOTE: ${QPORTER_TESTNET_REMOTE:-1}
+      QPORTER_ALLOW_INSECURE_SSL: ${QPORTER_ALLOW_INSECURE_SSL:-1}
+      STRATEGY_ID: ${STRATEGY_ID:-sma_cross}
+      SYMBOL: ${SYMBOL:-BTCUSDT}
+      TIMEFRAME: ${TIMEFRAME:-1h}
+      LOOKBACK_BARS: ${LOOKBACK_BARS:-300}
+      POLL_SECONDS: ${POLL_SECONDS:-30}
+      MAX_CYCLES: ${MAX_CYCLES:-}
+      NOTIFY: ${NOTIFY:-1}
+      DRY_RUN: ${DRY_RUN:-1}
+      FETCH_TIMEOUT: ${FETCH_TIMEOUT:-20}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./state:/app/state
+      - ./artifacts:/app/artifacts
+    healthcheck:
+      test: ["CMD", "python3", "-m", "qporter_lite.cli", "exec", "healthcheck", "--symbol", "BTCUSDT"]
+      interval: 60s
+      timeout: 20s
+      retries: 3
+      start_period: 20s
+
+  qporter-live:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: qporter-live
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      QPORTER_SERVICE_MODE: live_runner
+      QPORTER_LIVE_REMOTE: ${QPORTER_LIVE_REMOTE:-1}
+      STRATEGY_ID: ${STRATEGY_ID:-sma_cross}
+      SYMBOL: ${SYMBOL:-BTCUSDT}
+      TIMEFRAME: ${TIMEFRAME:-1h}
+      LOOKBACK_BARS: ${LOOKBACK_BARS:-300}
+      POLL_SECONDS: ${POLL_SECONDS:-30}
+      MAX_CYCLES: ${MAX_CYCLES:-}
+      NOTIFY: ${NOTIFY:-1}
+      CONFIRM_LIVE: ${CONFIRM_LIVE:-0}
+      MAX_DAILY_LOSS_PCT: ${MAX_DAILY_LOSS_PCT:-0.05}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./state:/app/state
+      - ./artifacts:/app/artifacts
+    healthcheck:
+      test: ["CMD", "python3", "-m", "qporter_lite.cli", "exec", "healthcheck", "--symbol", "BTCUSDT"]
+      interval: 60s
+      timeout: 20s
+      retries: 3
+      start_period: 20s
+
+  qporter-telegram:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: qporter-telegram
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      QPORTER_SERVICE_MODE: telegram_gateway
+      POLL_SECONDS: ${TELEGRAM_POLL_SECONDS:-5}
+      FETCH_TIMEOUT: ${TELEGRAM_FETCH_TIMEOUT:-20}
+      MAX_CYCLES: ${TELEGRAM_MAX_CYCLES:-}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./state:/app/state
+      - ./artifacts:/app/artifacts

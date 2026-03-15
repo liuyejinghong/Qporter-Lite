@@ -1,0 +1,14 @@
+symbol: BTCUSDT
+timeframe: 15m
+risk:
+  max_position_size: 0.01
+  max_leverage: 3
+  read_only: false
+  max_daily_loss_pct: 0.05
+trade_management:
+  stop_loss_pct: null
+  take_profit_pct: null
+  trailing_stop_pct: null
+  max_holding_bars: null
+  cooldown_bars: null
+  confirm_bars: null

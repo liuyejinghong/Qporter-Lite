@@ -1,0 +1,3 @@
+strategy_id: template
+parameters:
+  quantity: 0.001

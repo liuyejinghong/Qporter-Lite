@@ -1,0 +1,10 @@
+- id: qporter-lite-company-mission
+  fact: QPorter Lite follows a fixed execution path of backtest to testnet to live.
+  status: active
+  source: repository docs
+  first_observed: 2026-03-15
+- id: qporter-lite-company-current-phase
+  fact: The main development-document scope is complete and the next recommended work is ops and execution hardening.
+  status: active
+  source: HANDOFF.md
+  first_observed: 2026-03-15
